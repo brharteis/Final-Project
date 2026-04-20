@@ -1,15 +1,10 @@
 Transform: AWS::Serverless-2016-10-31
 
-Globals:
-  Functions:
-    Role: arn:aws:iam::001010474569:role/LabRole
-
 Parameters:
   LabRoleArn:
     Type: String
-    Description: "The ARN of the LabRole AWS Learner Lab"
-    Default: "arn:aws:iam::001010474569:role/LabRole"
-
+    Description: The ARN of the LabRole AWS Learner Lab
+    Default: arn:aws:iam::001010474569:role/LabRole
 
 Resources:
   Api:
@@ -41,7 +36,7 @@ Resources:
       CodeUri: hello_service
       Handler: handler.handler
       Runtime: python3.13
-      Role: arn:aws:iam::001010474569:role/LabRole
+      Role: !Ref LabRoleArn
       MemorySize: 3008
       Timeout: 30
       Tracing: Active
