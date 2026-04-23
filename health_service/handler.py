@@ -1,6 +1,6 @@
+import os
 import json
 from datetime import datetime, timezone
-import os
 
 def handler(event, context):
     # Log the event argument for debugging and for use in local development.
