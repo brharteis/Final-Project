@@ -1,11 +1,4 @@
 Transform: AWS::Serverless-2016-10-31
-
-Parameters:
-  LabRoleArn:
-    Type: String
-    Description: The ARN of the LabRole AWS Learner Lab
-    Default: arn:aws:iam::001010474569:role/LabRole
-
 Resources:
   Api:
     Type: AWS::Serverless::Api
@@ -14,38 +7,35 @@ Resources:
         - ${ResourceName} From Stack ${AWS::StackName}
         - ResourceName: Api
       StageName: Prod
-      DefinitionBody:
-        openapi: '3.0'
-        info: {}
-        paths:
-          /:
-            get:
-              x-amazon-apigateway-integration:
-                httpMethod: POST
-                type: aws_proxy
-                uri: !Sub arn:${AWS::Partition}:apigateway:${AWS::Region}:lambda:path/2015-03-31/functions/${StaticProxyFunction.Arn}/invocations
-              responses: {}
       EndpointConfiguration: REGIONAL
       TracingEnabled: true
-  HelloWorldFunction:
+  HealthFunction:
     Type: AWS::Serverless::Function
     Properties:
       Description: !Sub
         - Stack ${AWS::StackName} Function ${ResourceName}
-        - ResourceName: HelloWorldFunction
-      CodeUri: hello_service
+        - ResourceName: HealthFunction
+      CodeUri: health_service
       Handler: handler.handler
       Runtime: python3.13
-      Role: !Ref LabRoleArn
+      Role: arn:aws:iam::001010474569:role/LabRole
       MemorySize: 3008
       Timeout: 30
       Tracing: Active
       Environment: {}
-  HelloWorldFunctionLogGroup:
+      Events:
+        ApiGET:
+          Type: Api
+          Properties:
+            Path: /api/health
+            Method: GET
+            RestApiId: !Ref Api
+  HealthFunctionLogGroup:
     Type: AWS::Logs::LogGroup
-    DeletionPolicy: Retain
+    DeletionPolicy: Delete
+    UpdateReplacePolicy: Delete
     Properties:
-      LogGroupName: !Sub /aws/lambda/${HelloWorldFunction}
+      LogGroupName: !Sub /aws/lambda/${HealthFunction}
   Bucket:
     Type: AWS::S3::Bucket
     Properties:
@@ -106,6 +96,77 @@ Resources:
     Properties:
       LogGroupName: !Sub /aws/lambda/${StaticProxyFunction}
       RetentionInDays: 7
+  InboxBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub cmsc471-hello-stack-inboxbuck-${AWS::AccountId}
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: aws:kms
+              KMSMasterKeyID: alias/aws/s3
+      PublicAccessBlockConfiguration:
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+  InboxBucketBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref InboxBucket
+      PolicyDocument:
+        Id: RequireEncryptionInTransit
+        Version: '2012-10-17'
+        Statement:
+          - Principal: '*'
+            Action: '*'
+            Effect: Deny
+            Resource:
+              - !GetAtt InboxBucket.Arn
+              - !Sub ${InboxBucket.Arn}/*
+            Condition:
+              Bool:
+                aws:SecureTransport: 'false'
+  LInbox:
+    Type: AWS::Serverless::Function
+    Properties:
+      Description: !Sub
+        - Stack ${AWS::StackName} Function ${ResourceName}
+        - ResourceName: LInbox
+      CodeUri: src/inbox
+      Handler: handler.handler
+      Runtime: python3.13
+      Role: arn:aws:iam::001010474569:role/LabRole
+      MemorySize: 3008
+      Timeout: 30
+      Tracing: Active
+      Environment:
+        Variables:
+          INBOX_BUCKET_NAME: !Ref InboxBucket
+      Events:
+        ApiGETInbox:
+          Type: Api
+          Properties:
+            Path: /api/inbox
+            Method: GET
+            RestApiId: !Ref Api
+        ApiPOSTInbox:
+          Type: Api
+          Properties:
+            Path: /api/inbox
+            Method: POST
+            RestApiId: !Ref Api
+        ApiDELETEInbox:
+          Type: Api
+          Properties:
+            Path: /api/inbox/{key}
+            Method: DELETE
+            RestApiId: !Ref Api
+  LInboxLogGroup:
+    Type: AWS::Logs::LogGroup
+    DeletionPolicy: Delete
+    UpdateReplacePolicy: Delete
+    Properties:
+      LogGroupName: !Sub /aws/lambda/${LInbox}
+      RetentionInDays: 7
 Outputs:
   HelloWorldApi:
     Description: API Gateway endpoint URL for Prod
@@ -114,3 +175,13 @@ Outputs:
       - ApiId: !Ref Api
   FrontEndBucketName:
     Value: !Ref Bucket
+  FrontEndDeplotCommand:
+    Description: Run this to deploy index.html to s3 bucket
+    Value: !Sub aws s3 cp ./wwwroot/index.html s3://${Bucket}/index.html
+  FrontEndTeardownCommand:
+    Description: Run this to clear s3 bucket
+    Value: !Sub aws s3 rm s3://${Bucket}/index.html
+  RemoveStackCommand:
+    Description: Run this command to delete the stack
+    Value: !Sub aws cloudformation delete-stack --stack-name ${AWS::StackName}
+      --region us-east-1
