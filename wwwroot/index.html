@@ -1,239 +1,417 @@
 <!DOCTYPE html>
-
-<html class="light" lang="en"><head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<script id="tailwind-config">
+<html class="light" lang="en">
+	<head>
+		<meta charset="utf-8"/>
+		<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+		<title>NEON OPS - IMAGE DINER</title>
+		<!-- Fonts -->
+		<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;700;900&amp;family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet"/>
+		<!-- Icons -->
+		<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+		<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+		<!-- Tailwind -->
+		<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"/>
+		<script id="tailwind-config">
       tailwind.config = {
         darkMode: "class",
         theme: {
           extend: {
             "colors": {
-                    "on-primary-fixed-variant": "#285477",
-                    "surface-container-low": "#f1f4f9",
-                    "on-tertiary-fixed-variant": "#4a4971",
-                    "surface-container-lowest": "#ffffff",
-                    "error-container": "#fa746f",
-                    "on-primary": "#f6f9ff",
-                    "on-tertiary": "#fbf7ff",
-                    "error": "#a83836",
-                    "surface-tint": "#386386",
-                    "on-background": "#2d333a",
-                    "on-surface": "#2d333a",
-                    "inverse-surface": "#0c0e11",
-                    "background": "#f8f9fe",
-                    "primary-fixed": "#acd6ff",
-                    "secondary-dim": "#465563",
-                    "surface-container": "#eaeef5",
-                    "surface-container-high": "#e4e8f0",
-                    "tertiary-fixed": "#cac7f8",
-                    "inverse-on-surface": "#9b9da1",
-                    "on-secondary-container": "#445362",
-                    "on-primary-fixed": "#003758",
-                    "surface-dim": "#d5dae3",
-                    "on-error-container": "#6e0a12",
-                    "outline-variant": "#adb2ba",
-                    "error-dim": "#67040d",
-                    "inverse-primary": "#acd6ff",
-                    "primary-fixed-dim": "#9ec8f0",
-                    "primary-dim": "#2b5779",
-                    "surface-bright": "#f8f9fe",
-                    "on-secondary-fixed": "#32414f",
-                    "secondary-fixed-dim": "#c6d6e8",
-                    "surface": "#f8f9fe",
-                    "on-surface-variant": "#5a6067",
-                    "surface-container-highest": "#dde3eb",
-                    "secondary-container": "#d4e4f6",
-                    "on-primary-container": "#1d4b6d",
-                    "on-error": "#fff7f6",
-                    "primary": "#386386",
-                    "on-tertiary-container": "#404068",
-                    "tertiary-fixed-dim": "#bcbae9",
-                    "surface-variant": "#dde3eb",
-                    "secondary-fixed": "#d4e4f6",
-                    "tertiary-dim": "#504f78",
-                    "tertiary": "#5c5b85",
-                    "primary-container": "#acd6ff",
-                    "secondary": "#526170",
-                    "outline": "#757b83",
-                    "on-secondary": "#f6f9ff",
-                    "on-secondary-fixed-variant": "#4e5d6c",
-                    "on-tertiary-fixed": "#2d2c53",
-                    "tertiary-container": "#cac7f8"
+                "primary-fixed-dim": "#efc900",
+                "surface-container-highest": "#e1dcd4",
+                "error-container": "#f95630",
+                "on-secondary": "#f3f3f3",
+                "surface-bright": "#fbf6ef",
+                "on-secondary-fixed-variant": "#5b5b5b",
+                "secondary-container": "#e2e2e2",
+                "on-surface-variant": "#5d5b56",
+                "surface-container-high": "#e6e2da",
+                "surface-tint": "#6c5a00",
+                "surface": "#fbf6ef",
+                "on-primary-fixed-variant": "#665500",
+                "on-surface": "#302f2a",
+                "tertiary": "#536200",
+                "on-tertiary-container": "#516000",
+                "primary-dim": "#5e4e00",
+                "error": "#b02500",
+                "outline-variant": "#b0ada6",
+                "inverse-primary": "#ffd709",
+                "secondary-dim": "#4f4f4f",
+                "on-secondary-container": "#525252",
+                "tertiary-dim": "#485500",
+                "surface-container-lowest": "#ffffff",
+                "on-tertiary-fixed-variant": "#5b6b00",
+                "inverse-on-surface": "#a09c96",
+                "tertiary-fixed": "#e3fd74",
+                "secondary": "#5b5b5b",
+                "surface-variant": "#e1dcd4",
+                "on-tertiary": "#e5ff76",
+                "background": "#fbf6ef",
+                "surface-dim": "#d8d4cb",
+                "on-error": "#ffefec",
+                "secondary-fixed-dim": "#d4d4d4",
+                "on-primary": "#fff2cd",
+                "tertiary-container": "#e3fd74",
+                "surface-container-low": "#f5f0e9",
+                "primary-fixed": "#ffd709",
+                "tertiary-fixed-dim": "#d5ee68",
+                "secondary-fixed": "#e2e2e2",
+                "on-secondary-fixed": "#3f3f3f",
+                "inverse-surface": "#0f0e0b",
+                "on-primary-container": "#5b4b00",
+                "primary-container": "#ffd709",
+                "error-dim": "#b92902",
+                "on-primary-fixed": "#453900",
+                "on-tertiary-fixed": "#414d00",
+                "on-background": "#302f2a",
+                "outline": "#797671",
+                "primary": "#6c5a00",
+                "on-error-container": "#520c00",
+                "surface-container": "#ece8e0"
             },
             "borderRadius": {
-                    "DEFAULT": "0.25rem",
-                    "lg": "0.5rem",
-                    "xl": "0.75rem",
-                    "full": "9999px"
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
             },
             "fontFamily": {
-                    "headline": ["Manrope"],
-                    "body": ["Manrope"],
-                    "label": ["Manrope"]
+                "headline": ["Epilogue"],
+                "body": ["Plus Jakarta Sans"],
+                "label": ["Plus Jakarta Sans"],
+                "mono": ["JetBrains Mono"]
             }
           },
         },
       }
     </script>
-<style>
+		<style>
         .material-symbols-outlined {
             font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
         }
-        .scale-102-on-hover:hover {
-            transform: scale(1.02);
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
         }
-        .glass-effect {
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #1a1a1a;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #ffd700;
+            border-radius: 10px;
+        }
+        .glass-header {
+            background: rgba(45, 45, 45, 0.85);
+            backdrop-filter: blur(24px);
+        }
+        .terminal-glow {
+            box-shadow: inset 0 0 20px rgba(255, 215, 0, 0.05);
         }
     </style>
-<style>
-    body {
-      min-height: max(884px, 100dvh);
+	</head>
+	<body class="bg-[#2d2d2d] text-[#fbf6ef] font-body selection:bg-primary-container selection:text-on-primary-container overflow-hidden h-screen">
+		<!-- TopAppBar -->
+		<header class="fixed top-0 left-0 right-0 z-50 glass-header flex justify-between items-center px-8 h-20 w-full border-b border-white/5">
+			<div class="flex items-center gap-6">
+				<div class="font-headline tracking-tighter uppercase font-black text-2xl text-[#ffd700]">
+                IMAGE DINER
+            </div>
+				<div class="hidden md:flex items-center gap-8 ml-8">
+					<a class="font-label text-sm uppercase tracking-widest text-[#ffd700] border-b-4 border-[#ffd700] py-7" href="#">Dashboard</a>
+					<a class="font-label text-sm uppercase tracking-widest text-[#e1dcd4] hover:bg-[#3d3d3d] px-4 py-2 rounded-xl transition-colors" href="#">Inbox</a>
+					<a class="font-label text-sm uppercase tracking-widest text-[#e1dcd4] hover:bg-[#3d3d3d] px-4 py-2 rounded-xl transition-colors" href="#">Process</a>
+					<a class="font-label text-sm uppercase tracking-widest text-[#e1dcd4] hover:bg-[#3d3d3d] px-4 py-2 rounded-xl transition-colors" href="#">Records</a>
+				</div>
+			</div>
+			<div class="flex items-center gap-4">
+				<button class="p-2 text-[#e1dcd4] hover:bg-white/10 rounded-full transition-all active:scale-90">
+					<span class="material-symbols-outlined">notifications</span>
+				</button>
+				<button class="p-2 text-[#e1dcd4] hover:bg-white/10 rounded-full transition-all active:scale-90">
+					<span class="material-symbols-outlined">terminal</span>
+				</button>
+				<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container font-black">
+					<span class="material-symbols-outlined">account_circle</span>
+				</div>
+			</div>
+		</header>
+		<!-- SideNav (Mobile Pivot) -->
+		<nav class="fixed left-0 top-0 h-full w-20 md:w-64 bg-[#1a1a1a] flex flex-col p-6 pt-28 z-40 hidden md:flex">
+			<div class="mb-10">
+				<h3 class="font-headline font-black text-xs uppercase tracking-[0.2em] text-[#b0ada6] mb-4">Station 01</h3>
+				<div class="flex items-center gap-3 p-3 bg-white/5 rounded-2xl">
+					<div class="w-2 h-2 rounded-full bg-primary-fixed animate-pulse"/>
+					<span class="text-xs font-bold uppercase tracking-widest text-primary-fixed">Active Session</span>
+				</div>
+			</div>
+			<div class="flex flex-col gap-2">
+				<a class="flex items-center gap-4 p-4 bg-[#ffd700] text-[#302f2a] rounded-[12px] shadow-[4px_4px_0px_0px_rgba(0,0,0,0.1)] font-bold transition-all" href="#">
+					<span class="material-symbols-outlined">dashboard</span>
+					<span class="text-xs uppercase tracking-widest">Dashboard</span>
+				</a>
+				<a class="flex items-center gap-4 p-4 text-[#b0ada6] hover:bg-[#2d2d2d] hover:translate-x-1 rounded-[12px] font-bold transition-all" href="#">
+					<span class="material-symbols-outlined">inbox</span>
+					<span class="text-xs uppercase tracking-widest">Inbox</span>
+				</a>
+				<a class="flex items-center gap-4 p-4 text-[#b0ada6] hover:bg-[#2d2d2d] hover:translate-x-1 rounded-[12px] font-bold transition-all" href="#">
+					<span class="material-symbols-outlined">settings_input_component</span>
+					<span class="text-xs uppercase tracking-widest">Process</span>
+				</a>
+				<a class="flex items-center gap-4 p-4 text-[#b0ada6] hover:bg-[#2d2d2d] hover:translate-x-1 rounded-[12px] font-bold transition-all" href="#">
+					<span class="material-symbols-outlined">database</span>
+					<span class="text-xs uppercase tracking-widest">Records</span>
+				</a>
+			</div>
+			<button class="mt-8 bg-primary text-on-primary px-6 py-4 rounded-xl font-black text-xs uppercase tracking-widest hover:brightness-110 active:scale-95 transition-all">
+            NEW BATCH
+        </button>
+			<div class="mt-auto pt-6 border-t border-white/5 flex flex-col gap-2">
+				<a class="flex items-center gap-4 p-2 text-[#b0ada6] hover:text-[#ffd700] transition-colors" href="#">
+					<span class="material-symbols-outlined">settings</span>
+					<span class="text-xs font-bold uppercase tracking-widest">System</span>
+				</a>
+				<a class="flex items-center gap-4 p-2 text-[#b0ada6] hover:text-[#ffd700] transition-colors" href="#">
+					<span class="material-symbols-outlined">receipt_long</span>
+					<span class="text-xs font-bold uppercase tracking-widest">Logs</span>
+				</a>
+			</div>
+		</nav>
+		<!-- Main Content Canvas -->
+		<main class="md:ml-64 pt-20" style="height: calc(100vh - 0px);">
+			<div class="grid grid-cols-1 md:grid-cols-3 h-full divide-x divide-white/5">
+				<!-- Column 1: Inbox -->
+				<section class="flex flex-col h-full bg-[#2d2d2d]">
+					<div class="p-8 pb-4">
+						<h2 class="font-headline font-black text-4xl text-[#ffd700] uppercase tracking-tighter">Inbox</h2>
+						<p class="text-[#b0ada6] font-bold text-xs uppercase tracking-widest mt-2">Incoming visual data</p>
+					</div>
+					<div class="flex-grow overflow-y-auto px-8 custom-scrollbar">
+						
+						<!--inbox-list -->
+						<table class="w-full text-left border-separate border-spacing-y-3" id="inbox-list">
+						
+							<thead>
+								<tr class="text-[#b0ada6] text-[10px] uppercase tracking-[0.2em] font-black">
+									<th class="pb-2">Filename</th>
+									<th class="pb-2 text-right">Action</th>
+								</tr>
+							</thead>
+							<tbody>
+								
+							</tbody>
+						</table>
+					</div>
+					<div class="p-8 pt-4">
+					
+						<!-- upload-btn -->
+						
+						<button id="upload-btn" class="w-full bg-[#e1dcd4] text-[#302f2a] py-6 rounded-2xl font-black text-sm uppercase tracking-widest flex items-center justify-center gap-3 hover:bg-white transition-all active:scale-95 shadow-xl">
+    						<span class="material-symbols-outlined">cloud_upload</span>
+    							Upload File
+						</button>
+					
+					</div>
+				</section>
+				<!-- Column 2: Process -->
+				<section class="flex flex-col h-full bg-[#1e1e1e]">
+					<div class="p-8 pb-4">
+						<h2 class="font-headline font-black text-4xl text-[#ffd700] uppercase tracking-tighter">Process</h2>
+						<p class="text-[#b0ada6] font-bold text-xs uppercase tracking-widest mt-2">Active pipeline control</p>
+					</div>
+					<div class="flex-grow flex flex-col p-8 gap-8 overflow-hidden">
+						<div class="bg-[#2d2d2d] p-6 rounded-3xl border border-white/5 relative overflow-hidden group">
+							<div class="absolute top-0 right-0 p-4 opacity-10">
+								<span class="material-symbols-outlined text-8xl">image</span>
+							</div>
+							<span class="text-[#b0ada6] text-[10px] uppercase font-black tracking-widest">Selected Item</span>
+							<h4 class="text-xl font-black text-[#ffd700] mt-1 break-all">BURGER_MACRO_01.JPG</h4>
+						</div>
+						
+						<!-- process-btn -->
+
+						<button class="w-full bg-[#ffd700] text-[#302f2a] py-10 rounded-[2rem] font-black text-2xl uppercase tracking-tighter flex items-center justify-center gap-4 hover:brightness-110 active:scale-95 shadow-[0_20px_50px_rgba(255,215,0,0.15)] transition-all" id="process-btn">
+							<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">bolt</span>
+                        PROCESS NOW
+                    </button>
+					
+						<div class="flex-grow flex flex-col min-h-0">
+							<div class="flex justify-between items-center mb-2 px-2">
+								<span class="text-[#b0ada6] text-[10px] uppercase font-black tracking-widest">System Output</span>
+								<button class="text-[#ffd700] text-[10px] font-black uppercase tracking-widest hover:underline transition-all">Clear Log</button>
+							</div>
+							
+							<!-- log-area -->
+							<div class="flex-grow bg-black rounded-2xl p-6 font-mono text-[11px] text-[#ffd700]/80 overflow-y-auto custom-scrollbar terminal-glow leading-relaxed" id="log-area">
+							
+								<p class="text-[#ffd700]">[SYSTEM] DINER_OPS BOOT SUCCESSFUL...</p>
+								<p class="text-[#b0ada6]">[INFO] AWS ENDPOINT: US-EAST-1</p>
+								<p class="text-[#b0ada6]">[INFO] READY FOR INPUTS</p>
+								<p class="text-[#ffd700] mt-2">&gt; SELECTED: BURGER_MACRO_01.JPG</p>
+								<p class="text-white/40 italic">&gt; Pipeline standby...</p>
+							</div>
+						</div>
+					</div>
+				</section>
+				<!-- Column 3: Records -->
+				<section class="flex flex-col h-full bg-[#2d2d2d]">
+					<div class="p-8 pb-4">
+						<h2 class="font-headline font-black text-4xl text-[#ffd700] uppercase tracking-tighter">Records</h2>
+						<p class="text-[#b0ada6] font-bold text-xs uppercase tracking-widest mt-2">Historical batch data</p>
+					</div>
+					<div class="flex-grow overflow-y-auto px-8 custom-scrollbar">
+					
+						<!-- records-table -->
+						<table class="w-full text-left" id="records-table">
+
+							<thead>
+								<tr class="text-[#b0ada6] text-[10px] uppercase tracking-[0.2em] font-black border-b border-white/5">
+									<th class="pb-4">Filename</th>
+									<th class="pb-4">Status</th>
+									<th class="pb-4 text-right">Time</th>
+								</tr>
+							</thead>
+							<tbody class="text-sm">
+								<tr class="bg-[#333333]">
+									<td class="py-4 px-2 font-bold">COFFEE_MUG.PNG</td>
+									<td class="py-4 px-2">
+										<span class="bg-[#536200] text-[#e5ff76] px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest">Success</span>
+									</td>
+									<td class="py-4 px-2 text-right text-[#b0ada6] tabular-nums">14:02:11</td>
+								</tr>
+								<tr class="bg-[#2d2d2d]">
+									<td class="py-4 px-2 font-bold">MENU_V2.PDF</td>
+									<td class="py-4 px-2">
+										<span class="bg-error-container text-white px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest">Error</span>
+									</td>
+									<td class="py-4 px-2 text-right text-[#b0ada6] tabular-nums">13:45:02</td>
+								</tr>
+								<tr class="bg-[#333333]">
+									<td class="py-4 px-2 font-bold">NEON_SIGN_NIGHT.JPG</td>
+									<td class="py-4 px-2">
+										<span class="bg-[#536200] text-[#e5ff76] px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest">Success</span>
+									</td>
+									<td class="py-4 px-2 text-right text-[#b0ada6] tabular-nums">12:30:44</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+					<div class="p-8 pt-4 grid grid-cols-3 gap-3">
+						<button class="bg-[#3d3d3d] text-[#e1dcd4] py-4 rounded-xl font-bold text-[10px] uppercase tracking-widest hover:bg-white/10 transition-all active:scale-95">
+                        Load
+                    </button>
+						<button class="bg-[#3d3d3d] text-[#e1dcd4] py-4 rounded-xl font-bold text-[10px] uppercase tracking-widest hover:bg-white/10 transition-all active:scale-95">
+                        Clear
+                    </button>
+						<button class="bg-error-container text-white py-4 rounded-xl font-bold text-[10px] uppercase tracking-widest hover:brightness-110 transition-all active:scale-95">
+                        Del All
+                    </button>
+					</div>
+				</section>
+			</div>
+		</main>
+		<!-- Visual Accents -->
+		<div class="fixed bottom-10 right-10 z-50">
+			<button class="w-16 h-16 bg-[#ffd700] text-[#302f2a] rounded-2xl shadow-[0_10px_30px_rgba(255,215,0,0.3)] flex items-center justify-center hover:-translate-y-1 transition-all group">
+				<span class="material-symbols-outlined text-3xl font-black group-hover:rotate-12 transition-transform" style="font-variation-settings: 'FILL' 1;">help</span>
+			</button>
+		</div>
+		<!-- Background Decoration -->
+		<div class="fixed inset-0 pointer-events-none opacity-5 overflow-hidden">
+			<div class="absolute -top-1/4 -right-1/4 w-[800px] h-[800px] bg-[#ffd700] rounded-full blur-[200px]"/>
+			<div class="absolute -bottom-1/4 -left-1/4 w-[600px] h-[600px] bg-[#ffd700] rounded-full blur-[150px]"/>
+		</div>
+		<!-- AWS Integration Stubs -->
+		<script>    
+    "use strict";
+    // id="inbox-list"  
+    // id="process-btn"
+    // id="records-table"
+    // id="log-area"
+    // id="upload-btn"
+
+    const API = 'https://70w5yrctn6.execute-api.us-east-1.amazonaws.com/Prod';
+
+    async function loadInbox() {
+        const res = await fetch(`${API}/api/inbox`);
+        const files = await res.json();
+        renderInbox(files);
     }
-  </style>
-  </head>
-<body class="bg-surface font-body text-on-surface antialiased">
-<!-- TopAppBar -->
-<header class="sticky top-0 w-full z-50 bg-[#f8f9fe]/80 dark:bg-slate-950/80 backdrop-blur-xl">
-<nav class="flex justify-between items-center px-8 h-20 max-w-7xl mx-auto">
-<div class="flex items-center gap-3">
-<span class="material-symbols-outlined text-[#386386] dark:text-[#acd6ff] text-2xl" data-icon="bubble_chart">bubble_chart</span>
-<span class="text-2xl font-extrabold tracking-tighter text-[#386386] dark:text-[#f8f9fe] font-headline">Ethereal</span>
-</div>
-<div class="hidden md:flex items-center gap-8">
-<a class="text-[#386386] dark:text-[#acd6ff] font-semibold border-b-2 border-[#386386] font-body transition-all duration-300" href="#">Gallery</a>
-<a class="text-[#5a6067] dark:text-slate-400 font-medium hover:bg-[#386386]/5 px-2 py-1 rounded transition-all duration-300 font-body" href="#">Story</a>
-<a class="text-[#5a6067] dark:text-slate-400 font-medium hover:bg-[#386386]/5 px-2 py-1 rounded transition-all duration-300 font-body" href="#">Contact</a>
-</div>
-<button class="bg-primary text-on-primary px-6 py-2.5 rounded-full font-semibold scale-102-on-hover transition-transform duration-200">
-                Explore
-            </button>
-</nav>
-</header>
-<main class="relative min-h-screen">
-<!-- Decorative Background Elements -->
-<div class="absolute inset-0 overflow-hidden pointer-events-none">
-<div class="absolute -top-[10%] -left-[5%] w-[40rem] h-[40rem] rounded-full bg-gradient-to-br from-primary/10 to-primary-container/10 blur-[100px]"></div>
-<div class="absolute top-[20%] -right-[10%] w-[35rem] h-[35rem] rounded-full bg-gradient-to-bl from-tertiary/10 to-tertiary-container/10 blur-[100px]"></div>
-</div>
-<!-- Hero Section -->
-<section class="relative pt-32 pb-20 px-8 max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-16">
-<div class="w-full md:w-3/5 space-y-8">
-<div class="inline-block px-4 py-1.5 bg-secondary-container text-on-secondary-container rounded-full text-xs font-bold tracking-widest uppercase font-label">
-                    Established 2024
-                </div>
-<h1 class="text-7xl md:text-8xl font-extrabold tracking-tight text-primary leading-[1.1] font-headline">
-                    Hello <br/>World
-                </h1>
-<p class="text-xl md:text-2xl text-on-surface-variant max-w-xl leading-relaxed font-body">
-                    Experience a digital sanctuary designed with intentionality. We reject the noise to create space for clarity, breath, and pure visual expression.
-                </p>
-<div class="flex flex-wrap gap-4 pt-4">
-<button class="px-8 py-4 bg-primary text-on-primary rounded-xl font-bold scale-102-on-hover transition-all duration-300">
-                        Begin Journey
+
+    async function uploadFile(file) {
+        const res = await fetch(`${API}/api/inbox`, {
+			method: 'POST',
+			headers: {'Content-Type' : 'application/json'},
+			body: JSON.stringify({filename: file.name})
+		});
+		const data = await res.json();
+		await fetch(data.url, {
+			method: 'PUT',
+			headers: {'Content-Type' : 'image/png'},
+			body: file
+		});
+        loadInbox();
+    }
+
+    async function deleteFile(filename) {
+        await fetch(`${API}/api/inbox/${encodeURIComponent(filename)}`, {
+            method: 'DELETE'
+        })
+        loadInbox();
+    }
+
+    function renderInbox(files) {
+		const tbody = document.querySelector('#inbox-list tbody');
+		tbody.innerHTML = ''; // ← CLEAR first, then rebuild
+        files.forEach(filename => {
+            const tr = document.createElement('tr');
+            tr.className = 'group cursor-pointer bg-[#3d3d3d] hover:bg-[#ffd700]/10 transition-colors rounded';
+
+            tr.innerHTML = `
+                <td class="py-4 px-4 font-bold text-sm">${filename}</td>
+                <td class="py-4 px-4 text-right">
+                    <button onclick="deleteFile('${filename}')" class="text-error-container hover:scale-125 transition">
+                        <span class="material-symbols-outlined text-lg">close</span>
                     </button>
-<button class="px-8 py-4 text-primary font-bold hover:bg-primary-container/20 rounded-xl transition-all duration-300">
-                        View Canvas
-                    </button>
-</div>
-</div>
-<div class="w-full md:w-2/5 relative">
-<div class="aspect-[4/5] rounded-[2.5rem] overflow-hidden bg-surface-container-low shadow-2xl">
-<img class="w-full h-full object-cover grayscale-[20%] opacity-90" data-alt="abstract minimalist artwork with soft pastel blue and cream organic shapes floating in a serene empty space" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAje2JV3ht7-rjWvQYViZWdyiW9vdJXbi3fWSiZ89zHLzf5lNjknJGfDRdAFgie4KZwIsK52Lco6QdRWMUuHt3KwNc0AAlVH9JwpZ1wrLWS_z9dSDe8xXDiV1-SkVT4wPAKGFeHfswQKhUDoJ1QlBimPCZlxe6KDu0v3J9Br7qUs9mUflERXTRIyPKNUGiSCSzQM7W_XnBiJQxC1-ofUoFPuWKkPpiMsMdINXJqeut5VVRJA7cjIzSKH7hzIRoone18iY2Pqtl9Ilo"/>
-</div>
-<!-- Floating Card -->
-<div class="absolute -bottom-10 -left-10 p-8 bg-surface-container-lowest rounded-xl shadow-xl max-w-xs glass-effect border border-white/20">
-<span class="material-symbols-outlined text-primary text-3xl mb-4 block" data-icon="auto_awesome">auto_awesome</span>
-<p class="text-sm font-medium text-on-surface-variant">Every pixel is placed with precise calm to ensure your focus remains on the essence of creation.</p>
-</div>
-</div>
-</section>
-<!-- Bento Grid Section -->
-<section class="py-24 px-8 max-w-7xl mx-auto bg-surface-container-low rounded-[3rem] my-20">
-<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-<!-- Large Card -->
-<div class="md:col-span-2 p-10 bg-surface-container-lowest rounded-xl flex flex-col justify-between group cursor-pointer transition-all duration-300 hover:shadow-lg">
-<div class="space-y-4">
-<span class="text-xs font-bold tracking-widest text-secondary font-label uppercase">Philosophical Drift</span>
-<h3 class="text-3xl font-bold text-primary font-headline">Asymmetric Harmony</h3>
-<p class="text-on-surface-variant max-w-md">Our layouts are intentionally weighted to draw the eye through a narrative path, creating rhythm in digital stillness.</p>
-</div>
-<div class="mt-12 h-64 rounded-xl overflow-hidden">
-<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="minimalist interior scene with soft morning light hitting a textured wall and a single sculptural plant shadow" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCuS7CfWVqxbJSHNne74uqpquV-008snjc2wTaiQW6-2YN6DPYE477sgURhHpQJxKDiTHmTILLp9DopIeP_Tct6QMOkrJ7FKt1HPhAGk-nqjeBJWpG0sw_FPZDtOKSxrg17_qBYE9gC3dhCRzI95CSbFv2rSOuQQ_50bULbUOAWGaobBOVlbF5uj_86uVjEhI8EXO_McS7AUxPVwxoqEBjNqDBgtEAIjXqm7l26a7G1sRIUJe2jUnrITxIR9iYFI33FuRTmvEbV-QU"/>
-</div>
-</div>
-<!-- Vertical Card -->
-<div class="p-10 bg-primary text-on-primary rounded-xl flex flex-col justify-center items-center text-center space-y-6">
-<span class="material-symbols-outlined text-5xl" data-icon="waves">waves</span>
-<h3 class="text-2xl font-bold font-headline">Ethereal Echo</h3>
-<p class="text-primary-container/80 text-sm">A design system built on the soft pressure of atmosphere and light.</p>
-<button class="mt-4 px-6 py-2 border border-on-primary/30 rounded-full hover:bg-on-primary hover:text-primary transition-colors font-semibold">
-                        Read Story
-                    </button>
-</div>
-<!-- Square Card 1 -->
-<div class="p-8 bg-surface-container-lowest rounded-xl flex flex-col gap-6 hover:shadow-md transition-shadow">
-<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center">
-<span class="material-symbols-outlined text-secondary" data-icon="palette">palette</span>
-</div>
-<div>
-<h4 class="font-bold text-lg mb-2">Tinted Neutrals</h4>
-<p class="text-sm text-on-surface-variant">We avoid harsh blacks, opting for deep slate and warm greys to soften the visual impact.</p>
-</div>
-</div>
-<!-- Square Card 2 -->
-<div class="p-8 bg-surface-container-lowest rounded-xl flex flex-col gap-6 hover:shadow-md transition-shadow">
-<div class="w-12 h-12 rounded-full bg-tertiary-container flex items-center justify-center">
-<span class="material-symbols-outlined text-tertiary" data-icon="blur_on">blur_on</span>
-</div>
-<div>
-<h4 class="font-bold text-lg mb-2">Glass Textures</h4>
-<p class="text-sm text-on-surface-variant">Soft blurs provide a sense of depth, suggesting layers of content floating in a mist.</p>
-</div>
-</div>
-<!-- Square Card 3 -->
-<div class="p-8 bg-surface-container-lowest rounded-xl flex flex-col gap-6 hover:shadow-md transition-shadow">
-<div class="w-12 h-12 rounded-full bg-primary-container flex items-center justify-center">
-<span class="material-symbols-outlined text-primary" data-icon="grid_view">grid_view</span>
-</div>
-<div>
-<h4 class="font-bold text-lg mb-2">No-Line Rule</h4>
-<p class="text-sm text-on-surface-variant">Boundaries are defined by tonal shifts in the background, never by harsh 1px borders.</p>
-</div>
-</div>
-</div>
-</section>
-<!-- Focused CTA -->
-<section class="py-32 px-8 text-center max-w-4xl mx-auto">
-<h2 class="text-5xl font-bold text-primary font-headline mb-8">Ready to step into the canvas?</h2>
-<p class="text-xl text-on-surface-variant mb-12">The world is waiting for your unique echo. Join the gallery of thinkers and creators.</p>
-<div class="flex justify-center gap-6">
-<button class="bg-primary text-on-primary px-10 py-4 rounded-xl font-bold text-lg scale-102-on-hover transition-all shadow-lg shadow-primary/10">
-                    Get Started
-                </button>
-</div>
-</section>
-</main>
-<!-- Footer -->
-<footer class="w-full bg-[#f1f4f9] dark:bg-slate-900">
-<div class="flex flex-col md:flex-row justify-between items-center py-12 px-12 gap-6 w-full max-w-7xl mx-auto">
-<div class="flex items-center gap-2">
-<span class="text-lg font-bold text-[#386386] font-headline">Ethereal Canvas</span>
-</div>
-<div class="flex gap-8">
-<a class="font-['Manrope'] text-sm tracking-widest uppercase text-[#386386] font-bold hover:text-[#386386] dark:hover:text-white transition-all opacity-80 hover:opacity-100" href="#">Gallery</a>
-<a class="font-['Manrope'] text-sm tracking-widest uppercase text-[#5a6067] dark:text-slate-400 hover:text-[#386386] dark:hover:text-white transition-all opacity-80 hover:opacity-100" href="#">Story</a>
-<a class="font-['Manrope'] text-sm tracking-widest uppercase text-[#5a6067] dark:text-slate-400 hover:text-[#386386] dark:hover:text-white transition-all opacity-80 hover:opacity-100" href="#">Contact</a>
-</div>
-<p class="text-[#5a6067] dark:text-slate-400 font-['Manrope'] text-sm tracking-widest uppercase">
-                © 2024 Ethereal Canvas
-            </p>
-</div>
-</footer>
-</body></html>
+                </td>
+            `;
+        
+            tbody.appendChild(tr);
+        });
+
+    }
+
+    const fileInput = document.createElement('input');
+    fileInput.type = 'file';
+    fileInput.accept = 'image/*';
+    fileInput.style.display = 'none';
+    document.body.appendChild(fileInput);
+
+    document.getElementById('upload-btn').addEventListener('click', () => {
+        fileInput.click();
+    });
+
+    fileInput.addEventListener('change', () => {
+        if (fileInput.files[0]) {
+            uploadFile(fileInput.files[0]);
+			fileInput.value = '';
+        }
+    });
+
+    document.getElementById('process-btn').addEventListener('click', () => {
+        const log = document.getElementById('log-area');
+        const p = document.createElement('p');
+        p.className = 'text-[#ffd700] mt-1';
+		p.textContent = `[${new Date().toLocaleTimeString()}]`;
+        log.appendChild(p);
+        log.scrollTop = log.scrollHeight;
+    });
+
+    loadInbox();
+
+    
+
+
+
+
+</script>
+</body>
+</html>

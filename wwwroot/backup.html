@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-fixed-variant": "#285477",
+                    "surface-container-low": "#f1f4f9",
+                    "on-tertiary-fixed-variant": "#4a4971",
+                    "surface-container-lowest": "#ffffff",
+                    "error-container": "#fa746f",
+                    "on-primary": "#f6f9ff",
+                    "on-tertiary": "#fbf7ff",
+                    "error": "#a83836",
+                    "surface-tint": "#386386",
+                    "on-background": "#2d333a",
+                    "on-surface": "#2d333a",
+                    "inverse-surface": "#0c0e11",
+                    "background": "#f8f9fe",
+                    "primary-fixed": "#acd6ff",
+                    "secondary-dim": "#465563",
+                    "surface-container": "#eaeef5",
+                    "surface-container-high": "#e4e8f0",
+                    "tertiary-fixed": "#cac7f8",
+                    "inverse-on-surface": "#9b9da1",
+                    "on-secondary-container": "#445362",
+                    "on-primary-fixed": "#003758",
+                    "surface-dim": "#d5dae3",
+                    "on-error-container": "#6e0a12",
+                    "outline-variant": "#adb2ba",
+                    "error-dim": "#67040d",
+                    "inverse-primary": "#acd6ff",
+                    "primary-fixed-dim": "#9ec8f0",
+                    "primary-dim": "#2b5779",
+                    "surface-bright": "#f8f9fe",
+                    "on-secondary-fixed": "#32414f",
+                    "secondary-fixed-dim": "#c6d6e8",
+                    "surface": "#f8f9fe",
+                    "on-surface-variant": "#5a6067",
+                    "surface-container-highest": "#dde3eb",
+                    "secondary-container": "#d4e4f6",
+                    "on-primary-container": "#1d4b6d",
+                    "on-error": "#fff7f6",
+                    "primary": "#386386",
+                    "on-tertiary-container": "#404068",
+                    "tertiary-fixed-dim": "#bcbae9",
+                    "surface-variant": "#dde3eb",
+                    "secondary-fixed": "#d4e4f6",
+                    "tertiary-dim": "#504f78",
+                    "tertiary": "#5c5b85",
+                    "primary-container": "#acd6ff",
+                    "secondary": "#526170",
+                    "outline": "#757b83",
+                    "on-secondary": "#f6f9ff",
+                    "on-secondary-fixed-variant": "#4e5d6c",
+                    "on-tertiary-fixed": "#2d2c53",
+                    "tertiary-container": "#cac7f8"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Manrope"],
+                    "label": ["Manrope"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .scale-102-on-hover:hover {
+            transform: scale(1.02);
+        }
+        .glass-effect {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface font-body text-on-surface antialiased">
+<!-- TopAppBar -->
+<header class="sticky top-0 w-full z-50 bg-[#f8f9fe]/80 dark:bg-slate-950/80 backdrop-blur-xl">
+<nav class="flex justify-between items-center px-8 h-20 max-w-7xl mx-auto">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[#386386] dark:text-[#acd6ff] text-2xl" data-icon="bubble_chart">bubble_chart</span>
+<span class="text-2xl font-extrabold tracking-tighter text-[#386386] dark:text-[#f8f9fe] font-headline">Ethereal</span>
+</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-[#386386] dark:text-[#acd6ff] font-semibold border-b-2 border-[#386386] font-body transition-all duration-300" href="#">Gallery</a>
+<a class="text-[#5a6067] dark:text-slate-400 font-medium hover:bg-[#386386]/5 px-2 py-1 rounded transition-all duration-300 font-body" href="#">Story</a>
+<a class="text-[#5a6067] dark:text-slate-400 font-medium hover:bg-[#386386]/5 px-2 py-1 rounded transition-all duration-300 font-body" href="#">Contact</a>
+</div>
+<button class="bg-primary text-on-primary px-6 py-2.5 rounded-full font-semibold scale-102-on-hover transition-transform duration-200">
+                Explore
+            </button>
+</nav>
+</header>
+<main class="relative min-h-screen">
+<!-- Decorative Background Elements -->
+<div class="absolute inset-0 overflow-hidden pointer-events-none">
+<div class="absolute -top-[10%] -left-[5%] w-[40rem] h-[40rem] rounded-full bg-gradient-to-br from-primary/10 to-primary-container/10 blur-[100px]"></div>
+<div class="absolute top-[20%] -right-[10%] w-[35rem] h-[35rem] rounded-full bg-gradient-to-bl from-tertiary/10 to-tertiary-container/10 blur-[100px]"></div>
+</div>
+<!-- Hero Section -->
+<section class="relative pt-32 pb-20 px-8 max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-16">
+<div class="w-full md:w-3/5 space-y-8">
+<div class="inline-block px-4 py-1.5 bg-secondary-container text-on-secondary-container rounded-full text-xs font-bold tracking-widest uppercase font-label">
+                    Established 2024
+                </div>
+<h1 class="text-7xl md:text-8xl font-extrabold tracking-tight text-primary leading-[1.1] font-headline">
+                    Hello <br/>World
+                </h1>
+<p class="text-xl md:text-2xl text-on-surface-variant max-w-xl leading-relaxed font-body">
+                    Experience a digital sanctuary designed with intentionality. We reject the noise to create space for clarity, breath, and pure visual expression.
+                </p>
+<div class="flex flex-wrap gap-4 pt-4">
+<button class="px-8 py-4 bg-primary text-on-primary rounded-xl font-bold scale-102-on-hover transition-all duration-300">
+                        Begin Journey
+                    </button>
+<button class="px-8 py-4 text-primary font-bold hover:bg-primary-container/20 rounded-xl transition-all duration-300">
+                        View Canvas
+                    </button>
+</div>
+</div>
+<div class="w-full md:w-2/5 relative">
+<div class="aspect-[4/5] rounded-[2.5rem] overflow-hidden bg-surface-container-low shadow-2xl">
+<img class="w-full h-full object-cover grayscale-[20%] opacity-90" data-alt="abstract minimalist artwork with soft pastel blue and cream organic shapes floating in a serene empty space" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAje2JV3ht7-rjWvQYViZWdyiW9vdJXbi3fWSiZ89zHLzf5lNjknJGfDRdAFgie4KZwIsK52Lco6QdRWMUuHt3KwNc0AAlVH9JwpZ1wrLWS_z9dSDe8xXDiV1-SkVT4wPAKGFeHfswQKhUDoJ1QlBimPCZlxe6KDu0v3J9Br7qUs9mUflERXTRIyPKNUGiSCSzQM7W_XnBiJQxC1-ofUoFPuWKkPpiMsMdINXJqeut5VVRJA7cjIzSKH7hzIRoone18iY2Pqtl9Ilo"/>
+</div>
+<!-- Floating Card -->
+<div class="absolute -bottom-10 -left-10 p-8 bg-surface-container-lowest rounded-xl shadow-xl max-w-xs glass-effect border border-white/20">
+<span class="material-symbols-outlined text-primary text-3xl mb-4 block" data-icon="auto_awesome">auto_awesome</span>
+<p class="text-sm font-medium text-on-surface-variant">Every pixel is placed with precise calm to ensure your focus remains on the essence of creation.</p>
+</div>
+</div>
+</section>
+<!-- Bento Grid Section -->
+<section class="py-24 px-8 max-w-7xl mx-auto bg-surface-container-low rounded-[3rem] my-20">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Large Card -->
+<div class="md:col-span-2 p-10 bg-surface-container-lowest rounded-xl flex flex-col justify-between group cursor-pointer transition-all duration-300 hover:shadow-lg">
+<div class="space-y-4">
+<span class="text-xs font-bold tracking-widest text-secondary font-label uppercase">Philosophical Drift</span>
+<h3 class="text-3xl font-bold text-primary font-headline">Asymmetric Harmony</h3>
+<p class="text-on-surface-variant max-w-md">Our layouts are intentionally weighted to draw the eye through a narrative path, creating rhythm in digital stillness.</p>
+</div>
+<div class="mt-12 h-64 rounded-xl overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="minimalist interior scene with soft morning light hitting a textured wall and a single sculptural plant shadow" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCuS7CfWVqxbJSHNne74uqpquV-008snjc2wTaiQW6-2YN6DPYE477sgURhHpQJxKDiTHmTILLp9DopIeP_Tct6QMOkrJ7FKt1HPhAGk-nqjeBJWpG0sw_FPZDtOKSxrg17_qBYE9gC3dhCRzI95CSbFv2rSOuQQ_50bULbUOAWGaobBOVlbF5uj_86uVjEhI8EXO_McS7AUxPVwxoqEBjNqDBgtEAIjXqm7l26a7G1sRIUJe2jUnrITxIR9iYFI33FuRTmvEbV-QU"/>
+</div>
+</div>
+<!-- Vertical Card -->
+<div class="p-10 bg-primary text-on-primary rounded-xl flex flex-col justify-center items-center text-center space-y-6">
+<span class="material-symbols-outlined text-5xl" data-icon="waves">waves</span>
+<h3 class="text-2xl font-bold font-headline">Ethereal Echo</h3>
+<p class="text-primary-container/80 text-sm">A design system built on the soft pressure of atmosphere and light.</p>
+<button class="mt-4 px-6 py-2 border border-on-primary/30 rounded-full hover:bg-on-primary hover:text-primary transition-colors font-semibold">
+                        Read Story
+                    </button>
+</div>
+<!-- Square Card 1 -->
+<div class="p-8 bg-surface-container-lowest rounded-xl flex flex-col gap-6 hover:shadow-md transition-shadow">
+<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary" data-icon="palette">palette</span>
+</div>
+<div>
+<h4 class="font-bold text-lg mb-2">Tinted Neutrals</h4>
+<p class="text-sm text-on-surface-variant">We avoid harsh blacks, opting for deep slate and warm greys to soften the visual impact.</p>
+</div>
+</div>
+<!-- Square Card 2 -->
+<div class="p-8 bg-surface-container-lowest rounded-xl flex flex-col gap-6 hover:shadow-md transition-shadow">
+<div class="w-12 h-12 rounded-full bg-tertiary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary" data-icon="blur_on">blur_on</span>
+</div>
+<div>
+<h4 class="font-bold text-lg mb-2">Glass Textures</h4>
+<p class="text-sm text-on-surface-variant">Soft blurs provide a sense of depth, suggesting layers of content floating in a mist.</p>
+</div>
+</div>
+<!-- Square Card 3 -->
+<div class="p-8 bg-surface-container-lowest rounded-xl flex flex-col gap-6 hover:shadow-md transition-shadow">
+<div class="w-12 h-12 rounded-full bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="grid_view">grid_view</span>
+</div>
+<div>
+<h4 class="font-bold text-lg mb-2">No-Line Rule</h4>
+<p class="text-sm text-on-surface-variant">Boundaries are defined by tonal shifts in the background, never by harsh 1px borders.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Focused CTA -->
+<section class="py-32 px-8 text-center max-w-4xl mx-auto">
+<h2 class="text-5xl font-bold text-primary font-headline mb-8">Ready to step into the canvas?</h2>
+<p class="text-xl text-on-surface-variant mb-12">The world is waiting for your unique echo. Join the gallery of thinkers and creators.</p>
+<div class="flex justify-center gap-6">
+<button class="bg-primary text-on-primary px-10 py-4 rounded-xl font-bold text-lg scale-102-on-hover transition-all shadow-lg shadow-primary/10">
+                    Get Started
+                </button>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full bg-[#f1f4f9] dark:bg-slate-900">
+<div class="flex flex-col md:flex-row justify-between items-center py-12 px-12 gap-6 w-full max-w-7xl mx-auto">
+<div class="flex items-center gap-2">
+<span class="text-lg font-bold text-[#386386] font-headline">Ethereal Canvas</span>
+</div>
+<div class="flex gap-8">
+<a class="font-['Manrope'] text-sm tracking-widest uppercase text-[#386386] font-bold hover:text-[#386386] dark:hover:text-white transition-all opacity-80 hover:opacity-100" href="#">Gallery</a>
+<a class="font-['Manrope'] text-sm tracking-widest uppercase text-[#5a6067] dark:text-slate-400 hover:text-[#386386] dark:hover:text-white transition-all opacity-80 hover:opacity-100" href="#">Story</a>
+<a class="font-['Manrope'] text-sm tracking-widest uppercase text-[#5a6067] dark:text-slate-400 hover:text-[#386386] dark:hover:text-white transition-all opacity-80 hover:opacity-100" href="#">Contact</a>
+</div>
+<p class="text-[#5a6067] dark:text-slate-400 font-['Manrope'] text-sm tracking-widest uppercase">
+                © 2024 Ethereal Canvas
+            </p>
+</div>
+</footer>
+</body></html>
