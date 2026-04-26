@@ -355,6 +355,7 @@
         await fetch(`${API}/api/inbox/${encodeURIComponent(filename)}`, {
             method: 'DELETE'
         })
+		
         loadInbox();
     }
 
