@@ -5,7 +5,7 @@ Resources:
     Properties:
       Name: !Sub
         - ${ResourceName} From Stack ${AWS::StackName}
-        - ResourceName: Api
+        - ResourceName: Api 
       StageName: Prod
       EndpointConfiguration: REGIONAL
       TracingEnabled: true
@@ -195,7 +195,9 @@ Outputs:
   FrontEndTeardownCommand:
     Description: Run this to clear s3 bucket
     Value: !Sub aws s3 rm s3://${Bucket}/index.html
+  InboxBuckeetTeardownCommand:
+    Description: Run this command to clear the inbox S3 bucket before teardow
+    Value: !Sub aws s3 rm s3://${InboxBucket} --recursive --dryrun
   RemoveStackCommand:
     Description: Run this command to delete the stack
-    Value: !Sub aws cloudformation delete-stack --stack-name ${AWS::StackName}
-      --region us-east-1
+    Value: !Sub aws cloudformation delete-stack --stack-name ${AWS::StackName} --region us-east-1
