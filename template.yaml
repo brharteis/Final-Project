@@ -18,7 +18,7 @@ Resources:
       CodeUri: health_service
       Handler: handler.handler
       Runtime: python3.13
-      Role: arn:aws:iam::001010474569:role/LabRole
+      Role: arn:aws:iam::638424157743:role/LabRole
       MemorySize: 3008
       Timeout: 30
       Tracing: Active
@@ -74,7 +74,7 @@ Resources:
       CodeUri: src/proxy
       Handler: proxy.proxy_handler
       Runtime: python3.13
-      Role: arn:aws:iam::001010474569:role/LabRole
+      Role: arn:aws:iam::638424157743:role/LabRole
       MemorySize: 3008
       Timeout: 30
       Tracing: Active
@@ -103,7 +103,7 @@ Resources:
       CorsConfiguration:
         CorsRules:
           - AllowedHeaders:
-            - '*'
+              - '*'
             AllowedMethods:
               - GET
               - PUT
@@ -148,7 +148,7 @@ Resources:
       CodeUri: src/inbox
       Handler: handler.handler
       Runtime: python3.13
-      Role: arn:aws:iam::001010474569:role/LabRole
+      Role: arn:aws:iam::638424157743:role/LabRole
       MemorySize: 3008
       Timeout: 30
       Tracing: Active
