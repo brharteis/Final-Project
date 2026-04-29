@@ -1,4 +1,11 @@
 Transform: AWS::Serverless-2016-10-31
+
+Parameters:
+ LabRoleArn:
+   Type: String
+   Description: "The Arn od the LabRole AWS Learner Lab"
+   Default: "arn:aws:iam::638424157743:role/LabRole"
+
 Resources:
   Api:
     Type: AWS::Serverless::Api
@@ -18,7 +25,7 @@ Resources:
       CodeUri: health_service
       Handler: handler.handler
       Runtime: python3.13
-      Role: arn:aws:iam::638424157743:role/LabRole
+      Role: !Ref LabRoleArn
       MemorySize: 3008
       Timeout: 30
       Tracing: Active
@@ -74,7 +81,7 @@ Resources:
       CodeUri: src/proxy
       Handler: proxy.proxy_handler
       Runtime: python3.13
-      Role: arn:aws:iam::638424157743:role/LabRole
+      Role: !Ref LabRoleArn
       MemorySize: 3008
       Timeout: 30
       Tracing: Active
@@ -148,7 +155,7 @@ Resources:
       CodeUri: src/inbox
       Handler: handler.handler
       Runtime: python3.13
-      Role: arn:aws:iam::638424157743:role/LabRole
+      Role: !Ref LabRoleArn
       MemorySize: 3008
       Timeout: 30
       Tracing: Active
@@ -190,7 +197,7 @@ Resources:
       CodeUri: src/lsubmit
       Handler: handler.handler
       Runtime: python3.13
-      Role: arn:aws:iam::638424157743:role/LabRole
+      Role: !Ref LabRoleArn
       MemorySize: 3008
       Timeout: 30
       Tracing: Active
@@ -231,7 +238,7 @@ Resources:
       CodeUri: src/statemachine
       Handler: l1fetch.handler
       Runtime: python3.13
-      Role: arn:aws:iam::638424157743:role/LabRole
+      Role: !Ref LabRoleArn
       MemorySize: 3008
       Timeout: 30
       Tracing: Active
@@ -252,7 +259,7 @@ Resources:
       CodeUri: src/statemachine
       Handler: l2call.handler
       Runtime: python3.13
-      Role: arn:aws:iam::638424157743:role/LabRole
+      Role: !Ref LabRoleArn
       MemorySize: 3008
       Timeout: 30
       Tracing: Active
@@ -272,7 +279,7 @@ Resources:
       CodeUri: src/statemachine
       Handler: l3save.handler
       Runtime: python3.13
-      Role: arn:aws:iam::638424157743:role/LabRole
+      Role: !Ref LabRoleArn
       MemorySize: 3008
       Timeout: 30
       Tracing: Active
@@ -286,7 +293,7 @@ Resources:
   StateMachine:
     Type: AWS::Serverless::StateMachine
     Properties:
-      Role: arn:aws:iam::638424157743:role/LabRole
+      Role: !Ref LabRoleArn
       Definition:
         Comment: Shopping list image processing pipeline
         StartAt: FetchImage
