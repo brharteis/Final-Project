@@ -1,7 +1,7 @@
 import json
+import os
 from botocore.config import Config
 import boto3
-import os
 
 s3 = boto3.client('s3', region_name='us-east-1', config=Config(signature_version='s3v4'))
 BUCKET = os.environ['INBOX_BUCKET_NAME']

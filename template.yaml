@@ -5,7 +5,7 @@ Parameters:
    Type: String
    Description: "The Arn od the LabRole AWS Learner Lab"
    Default: "arn:aws:iam::638424157743:role/LabRole"
-
+   
 Resources:
   Api:
     Type: AWS::Serverless::Api
@@ -234,7 +234,7 @@ Resources:
     Properties:
       Description: !Sub
         - Stack ${AWS::StackName} Function ${ResourceName}
-        - ResourceName: Function
+        - ResourceName: LPoll
       CodeUri: src/statemachine
       Handler: l1fetch.handler
       Runtime: python3.13
@@ -255,7 +255,7 @@ Resources:
     Properties:
       Description: !Sub
         - Stack ${AWS::StackName} Function ${ResourceName}
-        - ResourceName: Function
+        - ResourceName: LPoll
       CodeUri: src/statemachine
       Handler: l2call.handler
       Runtime: python3.13
@@ -275,7 +275,7 @@ Resources:
     Properties:
       Description: !Sub
         - Stack ${AWS::StackName} Function ${ResourceName}
-        - ResourceName: Function
+        - ResourceName: LPoll
       CodeUri: src/statemachine
       Handler: l3save.handler
       Runtime: python3.13
@@ -347,6 +347,38 @@ Resources:
       LogGroupName: !Sub
         - /aws/vendedlogs/states/${AWS::StackName}-${ResourceId}-Logs
         - ResourceId: StateMachine
+  LPoll:
+    Type: AWS::Serverless::Function
+    Properties:
+      Description: !Sub
+        - Stack ${AWS::StackName} Function ${ResourceName}
+        - ResourceName: LPoll
+      CodeUri: src/lpoll
+      Handler: lpoll.handler
+      Runtime: python3.13
+      Role: arn:aws:iam::638424157743:role/LabRole
+      MemorySize: 3008
+      Timeout: 30
+      Tracing: Active
+      Environment:
+        Variables:
+          JOB_TABLE: !Ref JobsTable
+      Events:
+        ApiGETJob:
+          Type: Api
+          Properties:
+            Path: /api/jobs/{jobId}
+            Method: GET
+            RestApiId: !Ref Api
+
+  LPollLogGroup:
+    Type: AWS::Logs::LogGroup
+    DeletionPolicy: Delete
+    UpdateReplacePolicy: Delete
+
+    Properties:
+      LogGroupName: !Sub /aws/lambda/${LPoll}
+      RetentionInDays: 7
 Outputs:
   HelloWorldApi:
     Description: API Gateway endpoint URL for Prod

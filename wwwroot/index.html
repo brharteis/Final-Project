@@ -420,7 +420,7 @@ document.getElementById('process-btn').addEventListener('click', async () => {
         body: JSON.stringify({ filename: selectedFile })
     });
 
-    const { jobId } = await res.json();
+   const { jobId } = await res.json();
 
     // Poll every 2 seconds
     const interval = setInterval(async () => {
@@ -437,6 +437,7 @@ document.getElementById('process-btn').addEventListener('click', async () => {
 
         if (job.status === 'SUCCEEDED' || job.status === 'FAILED') {
             clearInterval(interval);
+			loadRecords();
         }
     }, 2000);
 });
@@ -444,6 +445,62 @@ document.getElementById('process-btn').addEventListener('click', async () => {
 loadInbox();
 
 
+    // GET /api/records for the shopping list
+    async function loadRecords() {
+        const res = await fetch(`${API}/api/records`);
+        const rows = await res.json();
+        renderRecords(rows);
+    }
+
+
+    // Wipe records table and repopulate
+    function renderRecords(rows) {
+        const tbody = document.querySelector('#records-table tbody');
+        tbody.innerHTML = '';
+
+        if (rows.length === 0) {
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="3" class="py-6 text-center text-[#b0ada6] italic text-sm">
+                        No records found. Process an image to see results here!
+                    </td>
+                </tr>
+            `;
+            return;
+        }
+
+        rows.forEach(({ row, index }) => {
+            const tr = document.createElement('tr');
+            tr.className = index % 2 === 0 ? 'bg-[#333333]' : 'bg-[#2d2d2d]';
+
+            const time = row.created_at
+                ? (row.created_at.split('T')[1] || row.created_at.split('.')[0])
+                : '';
+
+            tr.innerHTML = `
+                <td class="py-4 px-2 font-bold">${row.item}</td>
+                <td class="py-4 px-2">
+                    <span class="bg-[#536200] text-[#e5ff76] px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest">
+                    Saved</span>
+                </td>
+                <td class="py-4 px-2 text-right text-[#b0ada6] tabular-nums">${time}
+                    <button onclick="deleteRecord('${row.id}')"
+                    class="ml-3 text-[#b0ada6] hover:text-white hover:scale-125 transition-transform align-middle">
+                        <span class="material-symbols-outlined text-base">close</span>
+                    </button>
+                </td>
+            `;
+            tbody.appendChild(tr);
+        });
+    }
+	async function deleteRecord(id) {
+		await fetch(`${API}/api/records/${id}`, {
+			method: 'DELETE'
+		});
+		loadRecords();
+	}
+
+	loadRecords();
 </script>
 </body>
 </html>
