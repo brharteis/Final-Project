@@ -328,7 +328,8 @@
     // id="log-area"
     // id="upload-btn"
 
-    const API = 'https://50wiq6ycd2.execute-api.us-east-1.amazonaws.com/Prod';
+	const API = window.location.origin + '/Prod';
+    //const API = 'https://50wiq6ycd2.execute-api.us-east-1.amazonaws.com/Prod';
 
     async function loadInbox() {
         const res = await fetch(`${API}/api/inbox`);
@@ -385,7 +386,7 @@
 			document.querySelectorAll('#inbox-list tr')
 			.forEach(row => //clear all highlights
 				row.classList.remove('ring-2', 'ring-[#ffd700]'));
-			tr.classList.add('ring-2', 'ring-[#ffd700]'); // Highlight selected
+			    tr.classList.add('bg-[#ffd700]', 'text-[#302f2a]', 'ring-2', 'ring-[#ffd700]');
 		});
 		
         tbody.appendChild(tr);
@@ -411,8 +412,10 @@
     });
 
 document.getElementById('process-btn').addEventListener('click', async () => {
-    if (!selectedFile) return;
-
+    if (!selectedFile) {
+		alert("please select a file")
+		return;
+	}
     // Post the filename and get back the jobId
     const res = await fetch(`${API}/api/jobs`, {
         method: 'POST',
@@ -421,11 +424,15 @@ document.getElementById('process-btn').addEventListener('click', async () => {
     });
 
    const { jobId } = await res.json();
+   //alert(jobId)
 
     // Poll every 2 seconds
     const interval = setInterval(async () => {
+		//alert("polling...");
         const poll = await fetch(`${API}/api/jobs/${jobId}`);
         const job = await poll.json();
+		//alert("job status: " + job.status + " message: " + job.message); // ← and this
+		//alert(JSON.stringify(job));
 
         const log = document.getElementById('log-area');
         const p = document.createElement('p');
@@ -469,7 +476,7 @@ loadInbox();
             return;
         }
 
-        rows.forEach(({ row, index }) => {
+        rows.forEach(( row, index ) => {
             const tr = document.createElement('tr');
             tr.className = index % 2 === 0 ? 'bg-[#333333]' : 'bg-[#2d2d2d]';
 

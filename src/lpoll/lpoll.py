@@ -6,7 +6,7 @@ dynamodb = boto3.resource('dynamodb')
 
 
 def handler(event, context):
-    # GEt /api/jobs/abc-123
+    # GET /api/jobs/abc-123
 
     job_id = event['pathParameters']['jobId']
 
@@ -23,8 +23,9 @@ def handler(event, context):
         'statusCode': 200,
         'headers': {'Access-Control-Allow-Origin': '*'},
         'body': json.dumps({
-            'jobId': item.get('status', 'UNKNOWN'),
-            'status': item.get('message', '...'),
+            'jobId': item.get('jobId', 'UNKNOWN'),
+            'status': item.get('status', 'UNKNOWN'),
+            'message': item.get('message', '...')
 
         })
         

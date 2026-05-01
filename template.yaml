@@ -1,11 +1,11 @@
 Transform: AWS::Serverless-2016-10-31
 
 Parameters:
- LabRoleArn:
-   Type: String
-   Description: "The Arn od the LabRole AWS Learner Lab"
-   Default: "arn:aws:iam::638424157743:role/LabRole"
-   
+  LabRoleArn:
+    Type: String
+    Description: The Arn od the LabRole AWS Learner Lab
+    Default: arn:aws:iam::001010474569:role/LabRole
+
 Resources:
   Api:
     Type: AWS::Serverless::Api
@@ -43,6 +43,7 @@ Resources:
     UpdateReplacePolicy: Delete
     Properties:
       LogGroupName: !Sub /aws/lambda/${HealthFunction}
+      RetentionInDays: 1
   Bucket:
     Type: AWS::S3::Bucket
     Properties:
@@ -102,7 +103,7 @@ Resources:
     UpdateReplacePolicy: Retain
     Properties:
       LogGroupName: !Sub /aws/lambda/${StaticProxyFunction}
-      RetentionInDays: 7
+      RetentionInDays: 1
   InboxBucket:
     Type: AWS::S3::Bucket
     Properties:
@@ -187,7 +188,7 @@ Resources:
     UpdateReplacePolicy: Delete
     Properties:
       LogGroupName: !Sub /aws/lambda/${LInbox}
-      RetentionInDays: 7
+      RetentionInDays: 1
   lsubmit:
     Type: AWS::Serverless::Function
     Properties:
@@ -195,7 +196,7 @@ Resources:
         - Stack ${AWS::StackName} Function ${ResourceName}
         - ResourceName: Lsubmit
       CodeUri: src/lsubmit
-      Handler: handler.handler
+      Handler: lsubmit.handler
       Runtime: python3.13
       Role: !Ref LabRoleArn
       MemorySize: 3008
@@ -218,7 +219,7 @@ Resources:
     UpdateReplacePolicy: Delete
     Properties:
       LogGroupName: !Sub /aws/lambda/${lsubmit}
-      RetentionInDays: 7
+      RetentionInDays: 1
   JobsTable:
     Type: AWS::DynamoDB::Table
     Properties:
@@ -242,14 +243,16 @@ Resources:
       MemorySize: 3008
       Timeout: 30
       Tracing: Active
-      Environment: {}
+      Environment:
+        Variables:
+          INBOX_BUCKET_NAME: !Ref InboxBucket
   L1FetchLogGroup:
     Type: AWS::Logs::LogGroup
     DeletionPolicy: Delete
     UpdateReplacePolicy: Delete
     Properties:
       LogGroupName: !Sub /aws/lambda/${L1Fetch}
-      RetentionInDays: 7
+      RetentionInDays: 1
   L2Call:
     Type: AWS::Serverless::Function
     Properties:
@@ -263,13 +266,16 @@ Resources:
       MemorySize: 3008
       Timeout: 30
       Tracing: Active
+      Environment:
+        Variables:
+          JOB_TABLE: !Ref JobsTable
   L2CallLogGroup:
     Type: AWS::Logs::LogGroup
     DeletionPolicy: Delete
     UpdateReplacePolicy: Delete
     Properties:
       LogGroupName: !Sub /aws/lambda/${L2Call}
-      RetentionInDays: 7
+      RetentionInDays: 1
   L3Save:
     Type: AWS::Serverless::Function
     Properties:
@@ -283,13 +289,18 @@ Resources:
       MemorySize: 3008
       Timeout: 30
       Tracing: Active
+      Environment:
+        Variables:
+          JOB_TABLE: !Ref JobsTable
+          DB_NAME: shoppinglist
+          RECORDS_TABLE: !Ref RecordsTable
   L3SaveLogGroup:
     Type: AWS::Logs::LogGroup
     DeletionPolicy: Delete
     UpdateReplacePolicy: Delete
     Properties:
       LogGroupName: !Sub /aws/lambda/${L3Save}
-      RetentionInDays: 7
+      RetentionInDays: 1
   StateMachine:
     Type: AWS::Serverless::StateMachine
     Properties:
@@ -306,7 +317,8 @@ Resources:
               Payload.$: $
             ResultSelector:
               jobId.$: $.Payload.jobId
-              items.$: $.Payload.items
+              filename.$: $.Payload.filename
+              bucket.$: $.Payload.bucket
             Next: CallTextract
           CallTextract:
             Type: Task
@@ -356,7 +368,7 @@ Resources:
       CodeUri: src/lpoll
       Handler: lpoll.handler
       Runtime: python3.13
-      Role: arn:aws:iam::638424157743:role/LabRole
+      Role: !Ref LabRoleArn
       MemorySize: 3008
       Timeout: 30
       Tracing: Active
@@ -370,7 +382,6 @@ Resources:
             Path: /api/jobs/{jobId}
             Method: GET
             RestApiId: !Ref Api
-
   LPollLogGroup:
     Type: AWS::Logs::LogGroup
     DeletionPolicy: Delete
@@ -378,7 +389,51 @@ Resources:
 
     Properties:
       LogGroupName: !Sub /aws/lambda/${LPoll}
-      RetentionInDays: 7
+      RetentionInDays: 1
+  LRecords:
+    Type: AWS::Serverless::Function
+    Properties:
+      Description: !Sub
+        - Stack ${AWS::StackName} Function ${ResourceName}
+        - ResourceName: LRecords
+      CodeUri: src/lrecords
+      Handler: lrecords.handler
+      Runtime: python3.13
+      Role: !Ref LabRoleArn
+      MemorySize: 3008
+      Timeout: 30
+      Tracing: Active
+      Environment:
+        Variables:
+          RECORDS_TABLE: !Ref RecordsTable
+      Events:
+        ApiGETRecords:
+          Type: Api
+          Properties:
+            Path: /api/records
+            Method: GET
+            RestApiId: !Ref Api
+        ApiDELETERecord:
+          Type: Api
+          Properties:
+            Path: /api/records/{id}
+            Method: DELETE
+            RestApiId: !Ref Api
+  LRecordsLogGroup:
+    Type: AWS::Logs::LogGroup
+    DeletionPolicy: Retain
+    Properties:
+      LogGroupName: !Sub /aws/lambda/${LRecords}
+  RecordsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      AttributeDefinitions:
+        - AttributeName: id
+          AttributeType: S
+      BillingMode: PAY_PER_REQUEST
+      KeySchema:
+        - AttributeName: id
+          KeyType: HASH
 Outputs:
   HelloWorldApi:
     Description: API Gateway endpoint URL for Prod
@@ -400,3 +455,7 @@ Outputs:
     Description: Run this command to delete the stack
     Value: !Sub aws cloudformation delete-stack --stack-name ${AWS::StackName}
       --region us-east-1
+  PythonVersionErrorBuild:
+    Description: Run this command when sam is pulling the wrong version of python
+    Value: !Sub export PATH="$(pyenv root)/shims:$(pyenv
+      root)/versions/3.13.3/bin:$PATH" sam build

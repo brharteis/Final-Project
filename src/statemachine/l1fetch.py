@@ -7,7 +7,7 @@ s3 = boto3.client('s3')
 def handler(event, context):
     job_id = event['jobId']
     filename = event['filename']
-    bucket = os.environ['BUCKET']
+    bucket = os.environ['INBOX_BUCKET_NAME']
 
     s3.get_object(Bucket=bucket, Key=filename)
 
