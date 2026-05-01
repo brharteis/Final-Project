@@ -1,11 +1,9 @@
 Transform: AWS::Serverless-2016-10-31
-
-Parameters:
+Parameters: #lab role parameter
   LabRoleArn:
     Type: String
     Description: The Arn od the LabRole AWS Learner Lab
     Default: arn:aws:iam::001010474569:role/LabRole
-
 Resources:
   Api:
     Type: AWS::Serverless::Api
@@ -16,7 +14,7 @@ Resources:
       StageName: Prod
       EndpointConfiguration: REGIONAL
       TracingEnabled: true
-  HealthFunction:
+  HealthFunction: #Health Lambda function that returns the health status of our site
     Type: AWS::Serverless::Function
     Properties:
       Description: !Sub
@@ -44,7 +42,7 @@ Resources:
     Properties:
       LogGroupName: !Sub /aws/lambda/${HealthFunction}
       RetentionInDays: 1
-  Bucket:
+  Bucket: #The s3 bucket that stores the website
     Type: AWS::S3::Bucket
     Properties:
       BucketName: !Sub cmsc471-hello-stack-bucket-${AWS::AccountId}
@@ -73,7 +71,7 @@ Resources:
             Condition:
               Bool:
                 aws:SecureTransport: 'false'
-  StaticProxyFunction:
+  StaticProxyFunction: #static function that serves as the main content delivery function of the application
     Type: AWS::Serverless::Function
     Properties:
       Description: !Sub
@@ -104,7 +102,7 @@ Resources:
     Properties:
       LogGroupName: !Sub /aws/lambda/${StaticProxyFunction}
       RetentionInDays: 1
-  InboxBucket:
+  InboxBucket: #The s3 bucket that the user will upload their photo to
     Type: AWS::S3::Bucket
     Properties:
       BucketName: !Sub cmsc471-hello-stack-inboxbuck-${AWS::AccountId}
@@ -147,7 +145,7 @@ Resources:
             Condition:
               Bool:
                 aws:SecureTransport: 'false'
-  LInbox:
+  LInbox: #Lambda function that handles the user upload/delete of images
     Type: AWS::Serverless::Function
     Properties:
       Description: !Sub
@@ -189,7 +187,7 @@ Resources:
     Properties:
       LogGroupName: !Sub /aws/lambda/${LInbox}
       RetentionInDays: 1
-  lsubmit:
+  lsubmit: #The lambda function responsible for starting the statemachine process and populating JOB_TABLE in dynamodb
     Type: AWS::Serverless::Function
     Properties:
       Description: !Sub
@@ -220,7 +218,7 @@ Resources:
     Properties:
       LogGroupName: !Sub /aws/lambda/${lsubmit}
       RetentionInDays: 1
-  JobsTable:
+  JobsTable: #Dynamodb table that stores information related to a job/request when the user clicks "process"
     Type: AWS::DynamoDB::Table
     Properties:
       AttributeDefinitions:
@@ -230,7 +228,7 @@ Resources:
       KeySchema:
         - AttributeName: jobId
           KeyType: HASH
-  L1Fetch:
+  L1Fetch: #lambda responsible for getting data and the user uploaded file from it's bucket
     Type: AWS::Serverless::Function
     Properties:
       Description: !Sub
@@ -253,7 +251,7 @@ Resources:
     Properties:
       LogGroupName: !Sub /aws/lambda/${L1Fetch}
       RetentionInDays: 1
-  L2Call:
+  L2Call: #lambda responsible for using textract on the user image and returning the transcribed items
     Type: AWS::Serverless::Function
     Properties:
       Description: !Sub
@@ -276,7 +274,7 @@ Resources:
     Properties:
       LogGroupName: !Sub /aws/lambda/${L2Call}
       RetentionInDays: 1
-  L3Save:
+  L3Save: #lambda responsible for saving the transcribed items to RECORDS_TABLE in dynamodb
     Type: AWS::Serverless::Function
     Properties:
       Description: !Sub
@@ -301,7 +299,7 @@ Resources:
     Properties:
       LogGroupName: !Sub /aws/lambda/${L3Save}
       RetentionInDays: 1
-  StateMachine:
+  StateMachine: #statemachine responsible for managing the sequence of the last 3 lambdas
     Type: AWS::Serverless::StateMachine
     Properties:
       Role: !Ref LabRoleArn
@@ -359,7 +357,7 @@ Resources:
       LogGroupName: !Sub
         - /aws/vendedlogs/states/${AWS::StackName}-${ResourceId}-Logs
         - ResourceId: StateMachine
-  LPoll:
+  LPoll: #lambda responsible for retrieving data from JOB_TABLE in dynamodb during processing
     Type: AWS::Serverless::Function
     Properties:
       Description: !Sub
@@ -390,7 +388,7 @@ Resources:
     Properties:
       LogGroupName: !Sub /aws/lambda/${LPoll}
       RetentionInDays: 1
-  LRecords:
+  LRecords: #lambda responsible for retrieving and deleteing data from JOB_TABLE in dynamodb after processing
     Type: AWS::Serverless::Function
     Properties:
       Description: !Sub
@@ -424,7 +422,7 @@ Resources:
     DeletionPolicy: Retain
     Properties:
       LogGroupName: !Sub /aws/lambda/${LRecords}
-  RecordsTable:
+  RecordsTable: #Dynamodb table that stores transcribed note items and other metadata
     Type: AWS::DynamoDB::Table
     Properties:
       AttributeDefinitions:
