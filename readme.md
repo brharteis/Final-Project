@@ -90,7 +90,7 @@ Bachir:
 
 
 
-
+@import "./template.yaml"
 
 ## Website
 ![Website](images/site.png)
